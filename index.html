@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالمنا الخاص ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3b3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h2 { color: #d63031; margin-bottom: 20px; }
+        input[type="password"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ffb3b3;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input[type="password"]:focus { border-color: #d63031; }
+        button {
+            background: #d63031;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.3);
+        }
+        /* صفحة الذكريات (مخفية في البداية) */
+        #content { display: none; }
+        .memory-card {
+            background: #fff0f0;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border-right: 5px solid #d63031;
+        }
+        .heart { color: #d63031; font-size: 50px; animation: beat 1s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.1); } }
+    </style>
+</head>
+<body>
+
+<!-- شاشة طلب الباسورد -->
+<div class="container" id="login-box">
+    <div class="heart">❤️</div>
+    <h2>مكانا الخاص</h2>
+    <p>علشان تشوفي ذكرياتنا، اكتبي الباسورد السرية بتاعتنا 😉</p>
+    <!-- غير الباسورد من هنا، مكتوبة هنا 1234 -->
+    <input type="password" id="password" placeholder="اكتبي الباسورد هنا...">
+    <br>
+    <button onclick="checkPassword()">دخول ✨</button>
+</div>
+
+<!-- شاشة الذكريات (تظهر بعد الباسورد الصح) -->
+<div class="container" id="content">
+    <h2>كل سنة وإحنا مع بعض يا أحلى حاجة في حياتي ❤️</h2>
+    <p>هنا هنشيل كل لحظة حلوة عشناها سوا..</p>
+    
+    <div class="memory-card">
+        <h3>📅 أول يوم اتكلمنا فيه</h3>
+        <p>اليوم ده عمره ما هيتنسى، كان البداية لأحلى حكاية في دنيتي.</p>
+    </div>
+
+    <div class="memory-card">
+        <h3>📸 مكان للصور</h3>
+        <p>ممكن بعد كده نحط صورنا هنا ونكتب تحت كل صورة حكايتها.</p>
+    </div>
+</div>
+
+<script>
+    function checkPassword() {
+        var password = document.getElementById("password").value;
+        // الباسورد الافتراضية هي 1234 (تقدر تغيرها للكلمة اللي تحبها)
+        if(password === "1234") {
+            document.getElementById("login-box").style.display = "none";
+            document.getElementById("content").style.display = "block";
+            document.body.style.overflow = "auto"; // تفعيل السكرول للأسفل
+        } else {
+            alert("الباسورد غلط يا قمر.. ركزي وافتكري الكلمة السرية! 🤫");
+        }
+    }
+</script>
+
+</body>
+</html>
